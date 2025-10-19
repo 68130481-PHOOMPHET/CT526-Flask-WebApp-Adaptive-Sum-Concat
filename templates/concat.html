@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Concatenate Strings{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm animate-fade-in">
+    <div class="card-body p-4">
+        <div class="text-center">
+            <div class="icon-circle bg-info">
+                <i class="bi bi-link-45deg text-white"></i>
+            </div>
+            <h1 class="display-4 mt-4 mb-3">String Concatenation</h1>
+            
+            <div class="calculation-display">
+                <div class="string-box animate-slide-in-left">
+                    <span class="string-label">First String</span>
+                    <span class="string-value">"{{ xx }}"</span>
+                </div>
+                
+                <div class="operator-box">
+                    <i class="bi bi-link"></i>
+                </div>
+                
+                <div class="string-box animate-slide-in-right">
+                    <span class="string-label">Second String</span>
+                    <span class="string-value">"{{ yy }}"</span>
+                </div>
+            </div>
+            
+            <div class="result-box animate-scale-in">
+                <i class="bi bi-arrow-down-circle-fill mb-2"></i>
+                <p class="result-text">The result of concatenate between <strong>"{{ xx }}"</strong> and <strong>"{{ yy }}"</strong> is</p>
+                <h2 class="display-3 result-string">"{{ result }}"</h2>
+                <div class="result-details mt-3">
+                    <span class="badge bg-info">Length: {{ result|length }} characters</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons mt-4">
+                <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-house-fill me-2"></i>Home
+                </a>
+                <button class="btn btn-info text-white" onclick="tryAnother()">
+                    <i class="bi bi-arrow-repeat me-2"></i>Try Another
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function tryAnother() {
+    const str1 = prompt("Enter first string:");
+    const str2 = prompt("Enter second string:");
+    if (str1 !== null && str2 !== null) {
+        window.location.href = `/concat/${encodeURIComponent(str1)}/${encodeURIComponent(str2)}`;
+    }
+}
+</script>
+{% endblock %}

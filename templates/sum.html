@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Sum Calculator{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm animate-fade-in">
+    <div class="card-body p-4">
+        {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show animate-shake" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Error!</strong> You are using miss data type for operation
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div class="text-center my-4">
+            <i class="bi bi-calculator error-icon"></i>
+            <h2 class="mt-3 text-danger">Invalid Input</h2>
+            <p class="text-muted">The values you provided (<code>{{ xx }}</code> and <code>{{ yy }}</code>) cannot be added together.</p>
+            <p class="text-muted">Please use numeric values only.</p>
+            <a href="{{ url_for('home') }}" class="btn btn-primary mt-3">
+                <i class="bi bi-house-fill me-2"></i>Go Home
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center">
+            <div class="icon-circle bg-success">
+                <i class="bi bi-plus-circle-fill text-white"></i>
+            </div>
+            <h1 class="display-4 mt-4 mb-3">Sum Calculator</h1>
+            
+            <div class="calculation-display">
+                <div class="number-box animate-slide-in-left">
+                    <span class="number-label">First Number</span>
+                    <span class="number-value">{{ xx }}</span>
+                </div>
+                
+                <div class="operator-box">
+                    <i class="bi bi-plus-lg"></i>
+                </div>
+                
+                <div class="number-box animate-slide-in-right">
+                    <span class="number-label">Second Number</span>
+                    <span class="number-value">{{ yy }}</span>
+                </div>
+            </div>
+            
+            <div class="result-box animate-scale-in">
+                <i class="bi bi-arrow-down-circle-fill mb-2"></i>
+                <p class="result-text">The result of sum between <strong>{{ xx }}</strong> and <strong>{{ yy }}</strong> is</p>
+                <h2 class="display-3 result-number">{{ result }}</h2>
+            </div>
+            
+            <div class="action-buttons mt-4">
+                <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-house-fill me-2"></i>Home
+                </a>
+                <button class="btn btn-primary" onclick="tryAnother()">
+                    <i class="bi bi-arrow-repeat me-2"></i>Try Another
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function tryAnother() {
+    const num1 = prompt("Enter first number:");
+    const num2 = prompt("Enter second number:");
+    if (num1 !== null && num2 !== null) {
+        window.location.href = `/sum/${num1}/${num2}`;
+    }
+}
+</script>
+{% endblock %}

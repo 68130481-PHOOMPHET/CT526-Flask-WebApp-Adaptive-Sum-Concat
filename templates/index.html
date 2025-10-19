@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Attraction in Thailand{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm animate-fade-in">
+    <div class="card-body p-4">
+        <div class="text-center mb-3">
+            <div class="icon-circle bg-danger d-inline-flex">
+                <i class="bi bi-geo-alt-fill text-white"></i>
+            </div>
+        </div>
+        
+        <h1 class="mb-3 h2 text-center">พระบรมมหาราชวัง (The Grand Palace)</h1>
+        
+        <div class="attraction-content">
+            <p class="lead text-center mb-4">
+                สถานที่ท่องเที่ยวที่เป็นสัญลักษณ์ของประเทศไทย
+            </p>
+            
+            <div class="info-badges text-center mb-4">
+                <span class="badge bg-primary"><i class="bi bi-calendar-event me-1"></i> สร้างปี พ.ศ. 2325</span>
+                <span class="badge bg-success ms-2"><i class="bi bi-star-fill me-1"></i> สถาปัตยกรรมไทย</span>
+                <span class="badge bg-warning text-dark ms-2"><i class="bi bi-gem me-1"></i> วัดพระแก้ว</span>
+            </div>
+            
+            <p class="mb-4">
+                พระบรมมหาราชวังประกอบด้วยสถาปัตยกรรมไทยที่งดงามและวัดพระแก้ว
+                ซึ่งเป็นที่ประดิษฐานของพระแก้วมรกต พระพุทธรูปคู่บ้านคู่เมืองของไทย
+            </p>
+            
+            <div class="image-container">
+                <img src="{{ url_for('static', filename='image/royal.jpg') }}" alt="The Grand Palace" class="img-fluid rounded shadow-lg">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.attraction-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.info-badges .badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.image-container:hover {
+    transform: scale(1.02);
+}
+
+.image-container img {
+    transition: transform 0.3s ease;
+}
+
+.image-container:hover img {
+    transform: scale(1.05);
+}
+</style>
+{% endblock %}

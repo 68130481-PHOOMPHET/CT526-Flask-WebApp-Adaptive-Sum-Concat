@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}My Student ID{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm animate-fade-in">
+    <div class="card-body p-5 text-center">
+        <div class="icon-circle bg-primary mb-4">
+            <i class="bi bi-person-badge-fill text-white"></i>
+        </div>
+        <h1 class="display-4 mb-3">Student Information</h1>
+        <p class="lead text-muted mb-4">รหัสนักศึกษาของฉันคือ:</p>
+        
+        <div class="student-id-display animate-scale-in">
+            <div class="id-card">
+                <i class="bi bi-credit-card-2-front mb-3"></i>
+                <p class="id-label">Student ID</p>
+                <p class="id-number">{{ student_id }}</p>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <span class="badge bg-success">Active Student</span>
+            <span class="badge bg-info ms-2">CT526 Course</span>
+        </div>
+    </div>
+</div>
+
+<style>
+.student-id-display {
+    margin: 2rem auto;
+    max-width: 400px;
+}
+
+.id-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.id-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.id-card i {
+    font-size: 3rem;
+    opacity: 0.8;
+}
+
+.id-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+}
+
+.id-number {
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+</style>
+{% endblock %}
